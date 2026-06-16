@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealingOS Clock</title>
+    <style>
+        /* Đồng bộ hoàn toàn với Dark Mode của Notion */
+        body {
+            background-color: #191919;
+            color: #E0DCD3;
+            /* Màu chữ kem ấm */
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Định dạng Giờ:Phút béo tròn, tối giản */
+        #time {
+            font-size: 10rem;
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+            letter-spacing: -1px;
+        }
+
+        /* Định dạng Thứ, Ngày Tháng phía dưới */
+        #date {
+            font-size: 2rem;
+            color: #888888;
+            /* Màu xám mờ tinh tế */
+            text-transform: capitalize;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="time">00:00</div>
+    <div id="date">Loading...</div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            // Lấy giờ và phút, đảm bảo luôn có 2 chữ số
+            let hours = now.getHours().toString().padStart(2, '0');
+            let minutes = now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('time').textContent = `${hours}:${minutes}`;
+
+            // Định dạng ngày tháng kiểu Lockscreen (Ví dụ: Tuesday, June 16)
+            const options = { weekday: 'long', month: 'long', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        // Cập nhật mỗi giây
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+
+</html>
